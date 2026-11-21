@@ -1,0 +1,14 @@
+# Real environment files and backups of them
+.env
+.env.*
+*.env
+!*.env.example
+!.env.example
+*.env.bak-*
+
+# Sure data exports (full financial history)
+*.zip
+all.ndjson
+
+# OS clutter
+.DS_Store

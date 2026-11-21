@@ -1,0 +1,27 @@
+%%{init: {"flowchart": {"htmlLabels": true, "padding": 20, "wrappingWidth": 400, "nodeSpacing": 40, "rankSpacing": 50}} }%%
+flowchart TB
+    %% Source for images/architecture-*.png. GitHub's own Mermaid rendering clips the labels,
+    %% so the README shows pre-rendered images. To regenerate after editing:
+    %%   npx -p @mermaid-js/mermaid-cli mmdc -i architecture.mmd -o architecture-light.png -t default -b white -s 2
+    %%   npx -p @mermaid-js/mermaid-cli mmdc -i architecture.mmd -o architecture-dark.png -t dark -b '#0d1117' -s 2
+    you["<b>You</b><br/>browser or phone, anywhere"]
+    plaid["<b>Plaid</b><br/>webhooks: new transactions"]
+    claude["<b>Claude</b><br/>MCP connector"]
+    access["<b>Cloudflare Access</b><br/>one login wall, three doors<br/><br/>Allow: your email + PIN<br/>Bypass: /webhooks/plaid only<br/>Bypass: /mcp from Anthropic IPs only"]
+    tunnel["<b>Cloudflare Tunnel</b><br/>HTTPS ends here; the link<br/>home is outbound only"]
+    banks["<b>Bank data</b><br/>Plaid API · SimpleFIN Bridge"]
+
+    you --> access
+    plaid --> access
+    claude --> access
+    access --> tunnel
+
+    subgraph home["Your Proxmox server at home#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;"]
+        subgraph lxc["Sure LXC (Debian)#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;"]
+            direction LR
+            cfd["<b>cloudflared</b><br/>outbound link"] --> sure["<b>Sure</b><br/>web + worker, :3000"] --> db["<b>Your data</b><br/>PostgreSQL, Redis"]
+        end
+    end
+
+    tunnel --> lxc
+    lxc -- "Sure polls" --> banks
