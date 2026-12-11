@@ -48,6 +48,9 @@ Don't set onboarding to `open`: someone who registers themselves gets a separate
 | Duplicate payments appeared after a rule ran | The rule used "set as transfer or payment" on a linked account | Delete the created entries, remove that action, and pair the existing entries instead |
 | A card payment's "last 4" digits look like several different cards | Some banks print a confirmation number there | Check whether the matching card shows a payment that day |
 | Uncategorized looks huge through the API | The API list includes excluded transactions | Count only what the app's Uncategorized view shows |
+| Bitcoin shows as "Grayscale Bitcoin Mini Trust ETF" in holdings | The provider sends ticker `BTC`, which Sure resolves to the ETF that trades under that symbol | Values are right while the provider supplies the price; if a crypto value ever drops to roughly the ETF's share price, this is why |
+| Bank deposits to a Plaid-linked crypto exchange never pair as transfers | Some exchanges (Coinbase, for one) don't report incoming cash deposits through Plaid, and history only starts at the link date | Categorize the bank side with a rule (e.g. Investment Contributions) instead of pairing it by hand |
+| Exchange interest and rewards don't count as income | They arrive as investment cash movements, which reports skip even when categorized | Categorize them anyway; the amounts are usually small |
 
 ## Sources
 
